@@ -453,6 +453,7 @@ async function detail(id) {
   panel(o.id,`<div class="print-only"><h2>${esc(data.site?.name||'Sales')} · ${quote?'Quote':'Sales order'} ${o.id}</h2>
     <p>${data.demo?'SAMPLE · ':''}${date(o.created.slice(0,10))}</p></div>
     <div class="between wrap"><h2>${esc(o.customer)}</h2>${stage(o)}</div>
+    <div class="no-print"><button type="button" data-ask-qwen>Ask Qwen</button></div>
     <div class="grid"><div><small>Due date</small><h4>${date(o.dueDate)}</h4></div><div><small>Customer PO</small><h4>${esc(o.po||'—')}</h4></div>
       <div><small>Ship to</small><p>${esc(o.shipTo||'—')}</p></div><div><small>Reference</small><p class="reference">${esc(o.reference)}</p>
         <div class="row wrap"><small>${esc(o.customerId)}</small><button type="button" class="link no-print" data-action="copy" aria-live="polite">Copy reference</button></div></div></div>
